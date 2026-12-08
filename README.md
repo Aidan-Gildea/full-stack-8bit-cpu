@@ -96,11 +96,6 @@ Parts used (datasheets linked):
 - [SN74LS157](https://www.ti.com/lit/ds/symlink/sn74ls157.pdf) — quad 2-to-1 multiplexer.
 - [SN74LS04](https://www.ti.com/lit/ds/symlink/sn74ls04.pdf) — hex inverter.
 
-### Lessons learned debugging the CPU
-
-- **Isolate the faulty instruction.** When the CPU crashed on a certain instruction, being able to run that instruction in isolation made it significantly easier to debug.
-- **Have registers write on the falling edge of the clock.** The CPU initially wrote registers on the rising edge, which caused a pretty severe problem: values raced through the datapath within a single tick. Writing on the falling edge gives the ALU and control signals the first half of the cycle to settle.
-
 ## Demo: Rock Paper Scissors
 
 A full Rock Paper Scissors game written in SimpleISA assembly (`toolchain/Assembler/TestData/RockPaperScissors.asm`). It reads user input with `READ`, branches with `JMPZ`, and prints results with `PRNT`.
@@ -126,7 +121,7 @@ Building on the v2 layout:
 - Stack frames and full function calling.
 - Indirect addressing for all instructions.
 
-## Getting started
+## Usage
 
 Requires the .NET 8.0 SDK.
 
