@@ -2,27 +2,31 @@
 
 [![CI](https://github.com/Aidan-Gildea/full-stack-8bit-cpu/actions/workflows/ci.yml/badge.svg)](https://github.com/Aidan-Gildea/full-stack-8bit-cpu/actions/workflows/ci.yml)
 
-An 8-bit CPU designed from the gates up: built in Logisim, with its arithmetic core rebuilt physically on a breadboard with real ICs. Around the CPU is the full stack needed to program it: a custom instruction set (SimpleISA), a two-pass assembler, a disassembler, and a software emulator that serves as the reference implementation for the hardware.
+This project is composed of three primary parts: 
+- An 8-bit CPU designed in Logisim
+- A breadboard buildout of the arithmetic core of the logisim CPU
+- A custom instruction set (SimpleISA), a two-pass assembler, a disassembler, and a software emulator that serves as the reference for the implementation of the hardware.
 
-**The pipeline: toolchain to simulation to silicon.** Write assembly, assemble it to bytecode, verify behavior in the emulator, then run the same bytecode on the gate-level CPU.
+This project represents a full pipeline: 
+Write assembly -> assemble into bytecode -> verify function using emulator -> deploy bytecode to the CPU and verify working
 
-## What's here
+## What is in the repository
 
-- **ISALib** (`toolchain/ISALib`): a .NET class library containing all the definitions from the ISA spec implemented in code, shared by the assembler, disassembler, emulator, and other tools.
-- **Assembler** (`toolchain/Assembler`): two-pass assembler with label support, turns assembly files (`.asm`) files into machine code.
-- **Disassembler** (`toolchain/Disassembler`): turns machine code back into readable assembly for debugging.
-- **Emulator** (`toolchain/Emulator`): runs the machine code in software. Written in C#, with registers, RAM, and basic I/O.
-- **Logisim CPU** (`logisim/logisim_full/SimpleCPU.circ`): a gate-level CPU that executes the assembled bytecode in hardware.
-- **Logisim mini ALU** (`logisim/logisim_small/simplercpu.circ`): a heavily reduced version of the CPU's ALU, simple enough to build physically on a breadboard.
-- **Spec** (`spec/`): the full instruction and register definitions as CSV.
-- **Example programs** (`toolchain/Assembler/TestData/`): small assembly programs that exercise the ISA.
-- **Tests** (`toolchain/Tests`): xUnit suite run by GitHub Actions on every push: every example program is assembled and checked byte-for-byte against its committed binary, then disassembled and reassembled to prove `assemble(disassemble(bin)) == bin`, plus per-opcode encode/decode round trips and label-resolution checks.
+- **ISALib** (`toolchain/ISALib`): a .NET class library containing all the definitions from the ISA spec implemented in code. This class library is shared by the assembler, disassembler, emulator, and other related tools
+- **Assembler** (`toolchain/Assembler`): A two-pass assembler with label support. Turns assembly files (`.asm`) into machine code
+- **Disassembler** (`toolchain/Disassembler`): turns machine code back into readable assembly for debugging
+- **Emulator** (`toolchain/Emulator`): runs the machine code in software. Written in C#, with registers, RAM, and basic I/O
+- **Logisim CPU** (`logisim/logisim_full/SimpleCPU.circ`): a gate-level CPU that executes the assembled bytecode
+- **Logisim mini ALU** (`logisim/logisim_small/simplercpu.circ`): a heavily reduced version of the CPU's ALU, simple enough to build physically on a breadboard
+- **Spec** (`spec/`): the full instruction and register definitions as CSV
+- **Example programs** (`toolchain/Assembler/TestData/`): small assembly programs that exercise the ISA
+- **Tests** (`toolchain/Tests`): xUnit suite run by GitHub Actions on every push. It verifies that every example program is assembled and checked byte-for-byte against its committed binary, then disassembled and reassembled to prove `assemble(disassemble(bin)) == bin`. 
 
-## The ISA
+## Brief ISA Description
 
-- 32-bit fixed-length instructions: `[OPCODE | PARAM1 | PARAM2 | PARAM3]`, one byte each.
-- 32 registers, including special-purpose ones for the instruction pointer, flags, char I/O, and random number generation.
-- ~30 instructions covering math, logic, memory, control flow, and I/O. Full list in `spec/isa-instructions.csv`.
+- 32-bit fixed-length instructions: `[OPCODE | PARAM1 | PARAM2 | PARAM3]`, with 1 byte for OPCODE and 1 byte for each param
+- 32 registers, including special-purpose ones for the instruction pointer, flags, char I/O, and random number generation
+- ~30 instructions covering math, logic, memory, control flow, and I/O. Full list in `spec/isa-instructions.csv`
 
 ## The hardware
 
